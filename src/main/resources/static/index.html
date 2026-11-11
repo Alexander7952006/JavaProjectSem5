@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Fun Student</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Fun Student</h1>
+    <div id="userbar" hidden>
+      <span id="who"></span>
+      <button type="button" id="logout-btn" class="secondary">Выйти</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Сообщения об успехе/ошибке -->
+    <div id="message" hidden></div>
+
+    <!-- Экран входа -->
+    <section id="login-view" class="card">
+      <h2>Вход</h2>
+      <form id="login-form">
+        <label>Email
+          <input id="login-email" type="email" required autocomplete="username">
+        </label>
+        <label>Пароль
+          <input id="login-password" type="password" required autocomplete="current-password">
+        </label>
+        <button type="submit">Войти</button>
+      </form>
+      <p class="hint">
+        Тестовые пользователи (создаются при первом запуске):<br>
+        superadmin@example.com / superAdmin - управление пользователями<br>
+        admin@example.com / admin - студенты: просмотр, добавление, изменение, удаление<br>
+        teacher@example.com / teacher - студенты: только просмотр
+      </p>
+    </section>
+
+    <!-- Основной экран -->
+    <div id="app-view" hidden>
+      <p id="no-access" hidden>Для вашей роли нет доступных разделов.</p>
+
+      <!-- Студенты: ADMIN и TEACHER -->
+      <section id="students-section" hidden>
+        <h2>Студенты <small id="students-count"></small></h2>
+        <table id="students-table">
+          <thead>
+            <tr><th>ID</th><th>Имя</th><th>Фамилия</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p id="students-empty" class="hint" hidden>Студентов пока нет.</p>
+
+        <div id="student-details" class="card" hidden></div>
+
+        <!-- Форма видна только ADMIN -->
+        <form id="student-form" class="card" hidden>
+          <h3 id="student-form-title">Добавить студента</h3>
+          <div class="grid">
+            <label>Имя <input id="st-name" required></label>
+            <label>Фамилия <input id="st-surname" required></label>
+            <label>Телефон <input id="st-phone"></label>
+            <label>Email <input id="st-email" type="email"></label>
+          </div>
+          <button type="submit" id="student-submit">Добавить</button>
+          <button type="button" id="student-cancel" class="secondary" hidden>Отмена</button>
+        </form>
+      </section>
+
+      <!-- Пользователи: SUPER_ADMIN -->
+      <section id="users-section" hidden>
+        <h2>Пользователи <small id="users-count"></small></h2>
+        <table id="users-table">
+          <thead>
+            <tr><th>ID</th><th>Email</th><th>Роли</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <form id="user-form" class="card">
+          <h3 id="user-form-title">Добавить пользователя</h3>
+          <div class="grid">
+            <label>Email <input id="us-email" type="email" required></label>
+            <label id="us-password-label">Пароль <input id="us-password" type="password" autocomplete="new-password"></label>
+          </div>
+          <fieldset>
+            <legend>Роли</legend>
+            <div id="us-roles"></div>
+          </fieldset>
+          <button type="submit" id="user-submit">Добавить</button>
+          <button type="button" id="user-cancel" class="secondary" hidden>Отмена</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
