@@ -6,6 +6,10 @@
 
 Таблицы и тестовые данные создаются автоматически при первом запуске. Параметры подключения к БД: src/main/resources/application.yml
 
+Логи
+Пишутся в консоль и в logs/student.log, предупреждения и ошибки дополнительно в logs/student-error.log.
+Старые файлы архивируются в logs/archive (хранятся 30 дней). Уровни логирования задаются в application.yml.
+
 Миграции БД (Flyway)
 Схемой БД управляет Flyway: при старте приложения он применяет SQL-скрипты из
 src/main/resources/db/migration, Hibernate только проверяет схему (ddl-auto: validate).

@@ -1,6 +1,16 @@
 server:
   port: 8080
 
+app:
+  logging:
+    dir: logs
+
+logging:
+  level:
+    root: INFO
+    com.example.student: DEBUG
+    org.hibernate.SQL: WARN
+
 spring:
   main:
     allow-circular-references: true
