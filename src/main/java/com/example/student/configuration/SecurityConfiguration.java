@@ -35,6 +35,7 @@ public class SecurityConfiguration {
                         .requestMatchers("/api/v1/auth/**").permitAll()
                         // Страница фронтенда (src/main/resources/static) должна открываться без токена
                         .requestMatchers("/", "/index.html", "/app.js", "/style.css").permitAll()
+                        .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session ->

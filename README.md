@@ -18,6 +18,15 @@ src/main/resources/db/migration, Hibernate только проверяет сх�
 Если БД была создана раньше, через ddl-auto: update, при первом запуске она помечается
 версией 1 (baseline) без повторного создания таблиц.
 
+Запуск через Docker
+docker compose up -d --build
+Поднимаются два контейнера: PostgreSQL (снаружи доступен на порту 5433) и приложение (http://localhost:8080/).
+Логи приложения пишутся в папку logs проекта. Остановить: docker compose down (с удалением данных БД: docker compose down -v).
+
+Swagger
+Документация API: http://localhost:8080/swagger-ui/index.html
+Чтобы вызывать защищённые методы, получите токен через POST /api/v1/auth/login, нажмите Authorize и вставьте его.
+
 Тестовые пользователи
 
 Email	                     Пароль	              Возможности

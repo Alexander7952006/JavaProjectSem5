@@ -1,0 +1,7 @@
+# Эти файлы и папки не передаются Docker при сборке образа
+target/
+logs/
+.git/
+.idea/
+.vscode/
+*.iml

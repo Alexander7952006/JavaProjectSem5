@@ -1,3 +1,5 @@
+//Это собственный фильтр, который перехватывает HTTP-запросы к API.
+
 package com.example.student.logging;
 
 import jakarta.servlet.FilterChain;
@@ -12,14 +14,16 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
-@Slf4j
-@Component
-@Order(Ordered.HIGHEST_PRECEDENCE)
-public class RequestLoggingFilter extends OncePerRequestFilter {
+@Slf4j // @Slf4j - Lombok создаёт логгер log
+@Component // @Component - Spring автоматически регистрирует класс как компонент
+@Order(Ordered.HIGHEST_PRECEDENCE) // @Order(Ordered.HIGHEST_PRECEDENCE) - фильтр получает высокий приоритет
+public class RequestLoggingFilter extends OncePerRequestFilter { // OncePerRequestFilter - фильтр выполняется один раз на запрос в рамках обработки запроса
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        return !request.getRequestURI().startsWith("/api/");
+        return !request.getRequestURI().startsWith("/api/"); // фильтр пропускает всё, что не начинается с /api/
+        // /api/v1/auth/login - будет логироваться
+        // /swagger-ui/index.html - не будет логироваться этим фильтром
     }
 
     @Override
@@ -30,7 +34,7 @@ public class RequestLoggingFilter extends OncePerRequestFilter {
         try {
             filterChain.doFilter(request, response);
         } finally {
-            long duration = System.currentTimeMillis() - start;
+            long duration = System.currentTimeMillis() - start; // вычисляем продолжительность запросаx
             int status = response.getStatus();
             String message = "{} {} -> {} ({} ms)";
             if (status >= 500) {

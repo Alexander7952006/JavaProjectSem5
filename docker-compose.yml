@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: student-db
+    environment:
+      POSTGRES_DB: students_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes: # Это постоянное хранилище данных PostgreSQL
+      - db-data:/var/lib/postgresql/data
+    healthcheck: # проверка готовности БД
+      test: ["CMD-SHELL", "pg_isready -U postgres -d students_db"] # команда проверки PostgreSQL
+      interval: 5s # проверять каждые пять секунд
+      timeout: 5s # ждать ответа до пяти секунд
+      retries: 10 # количество попыток
+
+  app: # Spring Boot
+    build: .
+    container_name: student-app
+    depends_on: # приложение должно дождаться, пока сервис db получит состояние healthy
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/students_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./logs:/app/logs
+
+volumes:
+  db-data:
